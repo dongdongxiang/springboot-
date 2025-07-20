@@ -11,7 +11,7 @@ RUN apk add --no-cache tzdata
 ENV TZ=Asia/Shanghai
 
 # Copy the jar file into the container
-COPY ruoyi-admin.jar /app/
+COPY /ruoyi-admin/target/ruoyi-admin.jar /app/
 COPY ry.sh /app/
 
 # Make the script executable
