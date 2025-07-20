@@ -24,9 +24,9 @@ function start()
     PID=`ps -ef |grep java|grep $AppName|grep -v grep|awk '{print $2}'`
 
 	if [ x"$PID" != x"" ]; then
-	    echo "$AppName is running..."
+    echo "$AppName is running..."
 	else
-		nohup java $JVM_OPTS -jar $AppName > /dev/null 2>&1 &
+    nohup java $JVM_OPTS -jar $AppName > $LOG_PATH 2>&1 &
 		echo "Start $AppName success..."
 	fi
 }
