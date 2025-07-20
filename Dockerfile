@@ -1,5 +1,18 @@
 # Use an official OpenJDK runtime as a base image
-FROM openjdk:8-jdk-alpine
+FROM openjdk:8-jre-slim
+
+# 安装中文字体和必要的库
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        fonts-wqy-microhei \
+        fonts-wqy-zenhei \
+        ttf-mscorefonts-installer \
+        fontconfig && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# 验证字体安装
+RUN fc-list :lang=zh
 
 # Set working directory inside container
 WORKDIR /app
