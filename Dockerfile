@@ -6,9 +6,6 @@ RUN ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 # Set working directory inside container
 WORKDIR /app
 
-# Add timezone data package
-RUN apk add --no-cache tzdata
-
 # Set timezone
 ENV TZ=Asia/Shanghai
 
