@@ -1,18 +1,7 @@
 # Use an official OpenJDK runtime as a base image
-FROM openjdk:8-jre-slim
+FROM registry.cn-hangzhou.aliyuncs.com/dockerhub_mirror/java:21-anolis
 
-# 安装中文字体和必要的库
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-        fonts-wqy-microhei \
-        fonts-wqy-zenhei \
-        ttf-mscorefonts-installer \
-        fontconfig && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
-
-# 验证字体安装
-RUN fc-list :lang=zh
+RUN ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
 # Set working directory inside container
 WORKDIR /app
