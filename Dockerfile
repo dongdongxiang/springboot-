@@ -26,4 +26,5 @@ EXPOSE 8080
 # ENV SPRING_PROFILES_ACTIVE=prod
 
 # Command to run the application
-CMD ["sh", "-c", "/app/ry.sh start && tail -f /app/logs/ruoyi-admin.jar.log"]
+CMD sleep 100;java -Dfile.encoding=utf-8 -Djava.security.egd=file:/dev/./urandom -jar /app/ruoyi-admin.jar
+#CMD ["sh", "-c", "/app/ry.sh start && tail -f /app/logs/ruoyi-admin.jar.log"]
