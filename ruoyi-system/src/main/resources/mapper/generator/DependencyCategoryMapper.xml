@@ -18,16 +18,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectDependencyCategoryVo">
-        select category_id, category_name, description, order_num, status, create_by, create_time, update_by, update_time from dependency_category
+        select category_id, category_name, remark, order_num, is_active, create_by, create_time, update_by, update_time from dependency_category
     </sql>
 
     <select id="selectDependencyCategoryList" parameterType="DependencyCategory" resultMap="DependencyCategoryResult">
         <include refid="selectDependencyCategoryVo"/>
         <where>
             <if test="categoryName != null  and categoryName != ''"> and category_name like concat('%', #{categoryName}, '%')</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="isActive != null  and isActive != ''"> and is_active = #{isActive}</if>
         </where>
-        order by order_num, create_time desc
+        order by sort_order, create_time desc
     </select>
 
     <select id="selectDependencyCategoryByCategoryId" parameterType="Long" resultMap="DependencyCategoryResult">
@@ -39,9 +39,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into dependency_category
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">category_name,</if>
-            <if test="description != null">description,</if>
-            <if test="orderNum != null">order_num,</if>
-            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="isActive != null">isActive,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateBy != null">update_by,</if>
@@ -49,9 +49,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">#{categoryName},</if>
-            <if test="description != null">#{description},</if>
-            <if test="orderNum != null">#{orderNum},</if>
-            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="sortOrder != null">#{sort_order},</if>
+            <if test="isActive != null">#{isActive},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateBy != null">#{updateBy},</if>
@@ -63,9 +63,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update dependency_category
         <trim prefix="SET" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">category_name = #{categoryName},</if>
-            <if test="description != null">description = #{description},</if>
-            <if test="orderNum != null">order_num = #{orderNum},</if>
-            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="isActive != null">is_active = #{isActive},</if>
             <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateBy != null">update_by = #{updateBy},</if>
