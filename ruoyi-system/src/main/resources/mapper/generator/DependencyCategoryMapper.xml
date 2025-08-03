@@ -18,7 +18,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectDependencyCategoryVo">
-        select id, name, remark, sort_order, is_active, create_by, create_time, update_by, update_time from dependency_categories
+        select id, name, remark, sort_order,display_name,icon, is_active, create_by, create_time, update_by, update_time from dependency_categories
     </sql>
 
     <select id="selectDependencyCategoryList" parameterType="DependencyCategory" resultMap="DependencyCategoryResult">
