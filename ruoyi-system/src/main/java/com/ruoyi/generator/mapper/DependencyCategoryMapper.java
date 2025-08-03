@@ -2,6 +2,8 @@ package com.ruoyi.generator.mapper;
 
 import java.util.List;
 import com.ruoyi.generator.domain.DependencyCategory;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Select;
 
 /**
  * 依赖库分类Mapper接口
@@ -9,7 +11,7 @@ import com.ruoyi.generator.domain.DependencyCategory;
  * @author ruoyi
  * @date 2024-08-03
  */
-public interface DependencyCategoryMapper 
+public interface DependencyCategoryMapper
 {
     /**
      * 查询依赖库分类
@@ -56,7 +58,7 @@ public interface DependencyCategoryMapper
      * @param id 依赖库分类主键
      * @return 结果
      */
-    public int deleteDependencyCategoryById(Long id);
+    public int deleteDependencyCategoryByCategoryId(Long id);
 
     /**
      * 批量删除依赖库分类
@@ -64,5 +66,5 @@ public interface DependencyCategoryMapper
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
-    public int deleteDependencyCategoryByIds(Long[] ids);
+    public int deleteDependencyCategoryByCategoryIds(Long[] ids);
 }
