@@ -5,7 +5,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="com.ruoyi.generator.mapper.DependencyCategoryMapper">
 
     <resultMap type="DependencyCategory" id="DependencyCategoryResult">
-        <result property="id"    column="category_id"    />
+        <result property="id"    column="id"    />
         <result property="categoryName"    column="category_name"    />
         <result property="remark"    column="remark"    />
         <result property="sortOrder"    column="sort_order"    />
@@ -18,7 +18,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectDependencyCategoryVo">
-        select category_id, category_name, remark, order_num, is_active, create_by, create_time, update_by, update_time from dependency_categories
+        select id, category_name, remark, order_num, is_active, create_by, create_time, update_by, update_time from dependency_categories
     </sql>
 
     <select id="selectDependencyCategoryList" parameterType="DependencyCategory" resultMap="DependencyCategoryResult">
@@ -32,7 +32,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectDependencyCategoryByCategoryId" parameterType="Long" resultMap="DependencyCategoryResult">
         <include refid="selectDependencyCategoryVo"/>
-        where category_id = #{categoryId}
+        where id = #{id}
     </select>
 
     <insert id="insertDependencyCategory" parameterType="DependencyCategory" useGeneratedKeys="true" keyProperty="categoryId">
@@ -71,15 +71,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
         </trim>
-        where category_id = #{categoryId}
+        where id = #{id}
     </update>
 
     <delete id="deleteDependencyCategoryByCategoryId" parameterType="Long">
-        delete from dependency_categories where category_id = #{categoryId}
+        delete from dependency_categories where id = #{id}
     </delete>
 
     <delete id="deleteDependencyCategoryByCategoryIds" parameterType="Long">
-        delete from dependency_categories where category_id in
+        delete from dependency_categories where id in
         <foreach item="categoryId" collection="array" open="(" separator="," close=")">
             #{categoryId}
         </foreach>
