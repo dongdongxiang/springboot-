@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.generator.mapper.DependencyMapper">
+    
+    <resultMap type="Dependency" id="DependencyResult">
+        <result property="id"    column="id"    />
+        <result property="artifactId"    column="artifact_id"    />
+        <result property="groupId"    column="group_id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="isStarter"    column="is_starter"    />
+        <result property="isOfficial"    column="is_official"    />
+        <result property="isActive"    column="is_active"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <resultMap type="Dependency" id="DependencyWithCategoryResult" extends="DependencyResult">
+        <association property="category" javaType="DependencyCategory">
+            <result property="id" column="cat_id"/>
+            <result property="name" column="cat_name"/>
+            <result property="displayName" column="cat_display_name"/>
+            <result property="icon" column="cat_icon"/>
+            <result property="sortOrder" column="cat_sort_order"/>
+        </association>
+    </resultMap>
+
+    <sql id="selectDependencyVo">
+        select d.id, d.artifact_id, d.group_id, d.name, d.description, d.category_id, d.is_starter, d.is_official, d.is_active, d.create_by, d.create_time, d.update_by, d.update_time, d.remark from dependencies d
+    </sql>
+
+    <sql id="selectDependencyWithCategoryVo">
+        select d.id, d.artifact_id, d.group_id, d.name, d.description, d.category_id, d.is_starter, d.is_official, d.is_active, d.create_by, d.create_time, d.update_by, d.update_time, d.remark,
+               c.id as cat_id, c.name as cat_name, c.display_name as cat_display_name, c.icon as cat_icon, c.sort_order as cat_sort_order
+        from dependencies d
+        left join dependency_categories c on d.category_id = c.id
+    </sql>
+
+    <select id="selectDependencyList" parameterType="Dependency" resultMap="DependencyResult">
+        <include refid="selectDependencyVo"/>
+        <where>  
+            <if test="artifactId != null  and artifactId != ''"> and artifact_id like concat('%', #{artifactId}, '%')</if>
+            <if test="groupId != null  and groupId != ''"> and group_id like concat('%', #{groupId}, '%')</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description like concat('%', #{description}, '%')</if>
+            <if test="categoryId != null "> and category_id = #{categoryId}</if>
+            <if test="isStarter != null  and isStarter != ''"> and is_starter = #{isStarter}</if>
+            <if test="isOfficial != null  and isOfficial != ''"> and is_official = #{isOfficial}</if>
+            <if test="isActive != null  and isActive != ''"> and is_active = #{isActive}</if>
+        </where>
+        order by d.name
+    </select>
+    
+    <select id="selectDependencyById" parameterType="Long" resultMap="DependencyResult">
+        <include refid="selectDependencyVo"/>
+        where d.id = #{id}
+    </select>
+
+    <select id="selectDependenciesByCategory" parameterType="Long" resultMap="DependencyResult">
+        <include refid="selectDependencyVo"/>
+        where d.category_id = #{categoryId} and d.is_active = '1'
+        order by d.is_official desc, d.name
+    </select>
+
+    <select id="selectActiveDependenciesWithCategory" resultMap="DependencyWithCategoryResult">
+        <include refid="selectDependencyWithCategoryVo"/>
+        where d.is_active = '1' and c.is_active = '1'
+        order by c.sort_order, d.is_official desc, d.name
+    </select>
+
+    <select id="selectDependenciesByIds" parameterType="java.util.List" resultMap="DependencyResult">
+        <include refid="selectDependencyVo"/>
+        where d.id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+        
+    <insert id="insertDependency" parameterType="Dependency" useGeneratedKeys="true" keyProperty="id">
+        insert into dependencies
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="artifactId != null and artifactId != ''">artifact_id,</if>
+            <if test="groupId != null and groupId != ''">group_id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="isStarter != null and isStarter != ''">is_starter,</if>
+            <if test="isOfficial != null and isOfficial != ''">is_official,</if>
+            <if test="isActive != null and isActive != ''">is_active,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="artifactId != null and artifactId != ''">#{artifactId},</if>
+            <if test="groupId != null and groupId != ''">#{groupId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="isStarter != null and isStarter != ''">#{isStarter},</if>
+            <if test="isOfficial != null and isOfficial != ''">#{isOfficial},</if>
+            <if test="isActive != null and isActive != ''">#{isActive},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDependency" parameterType="Dependency">
+        update dependencies
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="artifactId != null and artifactId != ''">artifact_id = #{artifactId},</if>
+            <if test="groupId != null and groupId != ''">group_id = #{groupId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="isStarter != null and isStarter != ''">is_starter = #{isStarter},</if>
+            <if test="isOfficial != null and isOfficial != ''">is_official = #{isOfficial},</if>
+            <if test="isActive != null and isActive != ''">is_active = #{isActive},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDependencyById" parameterType="Long">
+        delete from dependencies where id = #{id}
+    </delete>
+
+    <delete id="deleteDependencyByIds" parameterType="String">
+        delete from dependencies where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

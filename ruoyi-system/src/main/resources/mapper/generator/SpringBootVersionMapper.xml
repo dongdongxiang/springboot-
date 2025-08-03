@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.generator.mapper.SpringBootVersionMapper">
+    
+    <resultMap type="SpringBootVersion" id="SpringBootVersionResult">
+        <result property="id"    column="id"    />
+        <result property="version"    column="version"    />
+        <result property="javaVersions"    column="java_versions"    />
+        <result property="releaseDate"    column="release_date"    />
+        <result property="isActive"    column="is_active"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectSpringBootVersionVo">
+        select id, version, java_versions, release_date, is_active, create_by, create_time, update_by, update_time, remark from spring_boot_versions
+    </sql>
+
+    <select id="selectSpringBootVersionList" parameterType="SpringBootVersion" resultMap="SpringBootVersionResult">
+        <include refid="selectSpringBootVersionVo"/>
+        <where>  
+            <if test="version != null  and version != ''"> and version like concat('%', #{version}, '%')</if>
+            <if test="javaVersions != null  and javaVersions != ''"> and java_versions like concat('%', #{javaVersions}, '%')</if>
+            <if test="releaseDate != null "> and release_date = #{releaseDate}</if>
+            <if test="isActive != null  and isActive != ''"> and is_active = #{isActive}</if>
+        </where>
+        order by release_date desc
+    </select>
+    
+    <select id="selectSpringBootVersionById" parameterType="Long" resultMap="SpringBootVersionResult">
+        <include refid="selectSpringBootVersionVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectActiveSpringBootVersions" resultMap="SpringBootVersionResult">
+        <include refid="selectSpringBootVersionVo"/>
+        where is_active = '1'
+        order by release_date desc
+    </select>
+        
+    <insert id="insertSpringBootVersion" parameterType="SpringBootVersion" useGeneratedKeys="true" keyProperty="id">
+        insert into spring_boot_versions
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="version != null and version != ''">version,</if>
+            <if test="javaVersions != null and javaVersions != ''">java_versions,</if>
+            <if test="releaseDate != null">release_date,</if>
+            <if test="isActive != null and isActive != ''">is_active,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="version != null and version != ''">#{version},</if>
+            <if test="javaVersions != null and javaVersions != ''">#{javaVersions},</if>
+            <if test="releaseDate != null">#{releaseDate},</if>
+            <if test="isActive != null and isActive != ''">#{isActive},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSpringBootVersion" parameterType="SpringBootVersion">
+        update spring_boot_versions
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="version != null and version != ''">version = #{version},</if>
+            <if test="javaVersions != null and javaVersions != ''">java_versions = #{javaVersions},</if>
+            <if test="releaseDate != null">release_date = #{releaseDate},</if>
+            <if test="isActive != null and isActive != ''">is_active = #{isActive},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSpringBootVersionById" parameterType="Long">
+        delete from spring_boot_versions where id = #{id}
+    </delete>
+
+    <delete id="deleteSpringBootVersionByIds" parameterType="String">
+        delete from spring_boot_versions where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
