@@ -18,7 +18,7 @@ public class DependencyCategory extends BaseEntity
 
     /** 分类标识 */
     @Excel(name = "分类标识")
-    private String name;
+    private String categoryName;
 
     /** 分类显示名称 */
     @Excel(name = "分类显示名称")
@@ -36,18 +36,6 @@ public class DependencyCategory extends BaseEntity
     @Excel(name = "是否启用", readConverterExp = "0=否,1=是")
     private String isActive;
 
-    @Override
-    public String toString() {
-        return "DependencyCategory{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", displayName='" + displayName + '\'' +
-                ", icon='" + icon + '\'' +
-                ", sortOrder=" + sortOrder +
-                ", isActive='" + isActive + '\'' +
-                '}';
-    }
-
     public Long getId() {
         return id;
     }
@@ -56,12 +44,12 @@ public class DependencyCategory extends BaseEntity
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getCategoryName() {
+        return categoryName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
     }
 
     public String getDisplayName() {

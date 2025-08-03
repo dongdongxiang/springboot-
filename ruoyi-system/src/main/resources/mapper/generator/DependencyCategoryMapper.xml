@@ -6,7 +6,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <resultMap type="DependencyCategory" id="DependencyCategoryResult">
         <result property="id"    column="category_id"    />
-        <result property="name"    column="category_name"    />
+        <result property="categoryName"    column="category_name"    />
         <result property="remark"    column="remark"    />
         <result property="sortOrder"    column="sort_order"    />
         <result property="displayName"    column="display_name"    />
