@@ -3,7 +3,7 @@
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.generator.mapper.DependencyMapper">
-    
+
     <resultMap type="Dependency" id="DependencyResult">
         <result property="id"    column="id"    />
         <result property="artifactId"    column="artifact_id"    />
@@ -24,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="Dependency" id="DependencyWithCategoryResult" extends="DependencyResult">
         <association property="category" javaType="DependencyCategory">
             <result property="id" column="cat_id"/>
-            <result property="name" column="cat_name"/>
+            <result property="categoryName" column="cat_name"/>
             <result property="displayName" column="cat_display_name"/>
             <result property="icon" column="cat_icon"/>
             <result property="sortOrder" column="cat_sort_order"/>
@@ -44,7 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectDependencyList" parameterType="Dependency" resultMap="DependencyResult">
         <include refid="selectDependencyVo"/>
-        <where>  
+        <where>
             <if test="artifactId != null  and artifactId != ''"> and artifact_id like concat('%', #{artifactId}, '%')</if>
             <if test="groupId != null  and groupId != ''"> and group_id like concat('%', #{groupId}, '%')</if>
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
@@ -56,7 +56,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
         order by d.name
     </select>
-    
+
     <select id="selectDependencyById" parameterType="Long" resultMap="DependencyResult">
         <include refid="selectDependencyVo"/>
         where d.id = #{id}
@@ -81,7 +81,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </select>
-        
+
     <insert id="insertDependency" parameterType="Dependency" useGeneratedKeys="true" keyProperty="id">
         insert into dependencies
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -141,7 +141,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteDependencyByIds" parameterType="String">
-        delete from dependencies where id in 
+        delete from dependencies where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
