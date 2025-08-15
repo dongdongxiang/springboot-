@@ -30,7 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         order by sort_order, create_time desc
     </select>
 
-    <select id="selectDependencyCategoryByCategoryId" parameterType="Long" resultMap="DependencyCategoryResult">
+    <select id="selectDependencyCategoryById" parameterType="Long" resultMap="DependencyCategoryResult">
         <include refid="selectDependencyCategoryVo"/>
         where id = #{id}
     </select>
