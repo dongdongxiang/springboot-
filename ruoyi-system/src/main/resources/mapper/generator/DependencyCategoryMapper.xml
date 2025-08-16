@@ -10,6 +10,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remark"    column="remark"    />
         <result property="sortOrder"    column="sort_order"    />
         <result property="displayName"    column="display_name"    />
+        <result property="icon"    column="icon"    />
         <result property="isActive"    column="is_active"    />
         <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
@@ -18,7 +19,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectDependencyCategoryVo">
-        select id, name, remark, sort_order,display_name,icon, is_active, create_by, create_time, update_by, update_time from dependency_categories
+        select id, name, remark, sort_order, display_name, icon, is_active, create_by, create_time, update_by, update_time from dependency_categories
     </sql>
 
     <select id="selectDependencyCategoryList" parameterType="DependencyCategory" resultMap="DependencyCategoryResult">
@@ -39,9 +40,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into dependency_categories
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">name,</if>
+            <if test="displayName != null and displayName != ''">display_name,</if>
+            <if test="icon != null and icon != ''">icon,</if>
             <if test="remark != null">remark,</if>
             <if test="sortOrder != null">sort_order,</if>
-            <if test="isActive != null">isActive,</if>
+            <if test="isActive != null">is_active,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateBy != null">update_by,</if>
@@ -49,8 +52,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">#{categoryName},</if>
+            <if test="displayName != null and displayName != ''">#{displayName},</if>
+            <if test="icon != null and icon != ''">#{icon},</if>
             <if test="remark != null">#{remark},</if>
-            <if test="sortOrder != null">#{sort_order},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
             <if test="isActive != null">#{isActive},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
@@ -63,6 +68,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update dependency_categories
         <trim prefix="SET" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">name = #{categoryName},</if>
+            <if test="displayName != null and displayName != ''">display_name = #{displayName},</if>
+            <if test="icon != null and icon != ''">icon = #{icon},</if>
             <if test="remark != null">remark = #{remark},</if>
             <if test="sortOrder != null">sort_order = #{sortOrder},</if>
             <if test="isActive != null">is_active = #{isActive},</if>
