@@ -36,7 +36,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
 
-    <insert id="insertDependencyCategory" parameterType="DependencyCategory" useGeneratedKeys="true" keyProperty="categoryId">
+    <insert id="insertDependencyCategory" parameterType="DependencyCategory" useGeneratedKeys="true" keyProperty="id">
         insert into dependency_categories
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">name,</if>
