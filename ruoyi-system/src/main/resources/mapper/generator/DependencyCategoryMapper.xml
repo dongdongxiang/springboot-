@@ -40,7 +40,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into dependency_categories
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">name,</if>
-            <if test="displayName != null and displayName != ''">display_name,</if>
+            display_name,
             <if test="icon != null and icon != ''">icon,</if>
             <if test="remark != null">remark,</if>
             <if test="sortOrder != null">sort_order,</if>
@@ -52,7 +52,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="categoryName != null and categoryName != ''">#{categoryName},</if>
-            <if test="displayName != null and displayName != ''">#{displayName},</if>
+            #{displayName},
             <if test="icon != null and icon != ''">#{icon},</if>
             <if test="remark != null">#{remark},</if>
             <if test="sortOrder != null">#{sortOrder},</if>

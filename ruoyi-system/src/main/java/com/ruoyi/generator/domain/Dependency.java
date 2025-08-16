@@ -2,6 +2,7 @@ package com.ruoyi.generator.domain;
 
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 
 /**
@@ -53,6 +54,7 @@ public class Dependency extends BaseEntity
     private DependencyCategory category;
 
     /** 版本列表 */
+    @JsonIgnore
     private List<DependencyVersion> versions;
 
     public void setId(Long id)

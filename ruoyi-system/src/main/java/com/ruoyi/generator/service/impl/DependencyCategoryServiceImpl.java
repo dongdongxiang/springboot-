@@ -54,6 +54,12 @@ public class DependencyCategoryServiceImpl implements IDependencyCategoryService
     public int insertDependencyCategory(DependencyCategory dependencyCategory)
     {
         dependencyCategory.setCreateTime(DateUtils.getNowDate());
+        
+        // 如果displayName为空，使用categoryName作为默认值
+        if (dependencyCategory.getDisplayName() == null || dependencyCategory.getDisplayName().trim().isEmpty()) {
+            dependencyCategory.setDisplayName(dependencyCategory.getCategoryName());
+        }
+        
         return dependencyCategoryMapper.insertDependencyCategory(dependencyCategory);
     }
 
