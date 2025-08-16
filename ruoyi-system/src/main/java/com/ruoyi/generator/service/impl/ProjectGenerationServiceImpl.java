@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.generator.config.ApplicationConfigManager;
 import com.ruoyi.generator.domain.Dependency;
 import com.ruoyi.generator.domain.ProjectGenerationRequest;
 import com.ruoyi.generator.service.IDependencyService;
@@ -30,6 +31,9 @@ public class ProjectGenerationServiceImpl implements IProjectGenerationService
 {
     @Autowired
     private IDependencyService dependencyService;
+    
+    @Autowired
+    private ApplicationConfigManager applicationConfigManager;
 
     /**
      * 检查依赖冲突
@@ -227,6 +231,26 @@ public class ProjectGenerationServiceImpl implements IProjectGenerationService
      */
     @Override
     public String generateApplicationYml(ProjectGenerationRequest request)
+    {
+        try 
+        {
+            // 解析选择的依赖
+            List<Dependency> dependencies = getSelectedDependencies(request.getSelectedDependencies());
+            
+            // 使用配置管理器生成配置
+            return applicationConfigManager.generateApplicationConfig(dependencies, request);
+        } 
+        catch (Exception e) 
+        {
+            // 如果新方法失败，回退到原始实现
+            return generateApplicationYmlFallback(request);
+        }
+    }
+    
+    /**
+     * 回退的配置生成方法（保留原有逻辑作为备用）
+     */
+    private String generateApplicationYmlFallback(ProjectGenerationRequest request)
     {
         StringBuilder yml = new StringBuilder();
         
