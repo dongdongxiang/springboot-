@@ -2,7 +2,7 @@
 
 基于若依（RuoYi）系统开发的 Spring Boot 项目一键生成工具，帮助开发者快速创建标准化的 Spring Boot 项目框架，提升开发效率。
 
-![Spring Boot 项目生成器](./img/FireShot_Capture_001.png)
+![Spring Boot 项目生成器](./img/1.png)
 
 ## 📋 功能特点
 
